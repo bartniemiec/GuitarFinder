@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ guitar.name }} – GuitarFinder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f4eee6;
+            color: #3e2a1f;
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #3b2314;
+            border-bottom: 3px solid #a67c52;
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .guitar-card {
+            background-color: #fff7ef;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            max-width: 600px;
+        }
+
+        .guitar-card p {
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .sound-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #a67c52;
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #d1a079;
+            color: #3e2a1f;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>{{ guitar.name }}</h1>
+
+    <div class="guitar-card">
+        <p><strong>Typ:</strong> {{ guitar.type }}</p>
+        <p><strong>Kształt:</strong> {{ guitar.shape }}</p>
+        <p><strong>Gatunek:</strong> {{ guitar.genre }}</p>
+        <p><strong>Brzmienie:</strong> {{ guitar.sound }}</p>
+
+        <!-- Tu można dodać np. audio lub link do odtwarzacza -->
+        <a class="sound-btn" href="{% url 'play_sound' guitar.id %}">Sprawdź brzmienie</a>
+    </div>
+
+    <a class="back-btn" href="{% url 'search' %}">Powrót do listy gitar</a>
+
+</body>
+</html>

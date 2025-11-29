@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Wyszukiwarka gitar – GuitarFinder{% endblock %}
+
+{% block content %}
+
+<style>
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #fffaf3;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+th {
+    background-color: #a67c52;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5d3b3;
+}
+
+tr:nth-child(even) {
+    background-color: #f7efe4;
+}
+
+tr:hover {
+    background-color: #f1e4d3;
+}
+</style>
+
+<h1>Wyszukiwarka gitar</h1>
+
+<a class="back-button" href="{% url 'home' %}">Powrót do strony głównej</a>
+
+<div class="filter-box">
+    <form method="GET">
+        <label>Nazwa:</label>
+        <input type="text" name="name" value="{{ name_query }}">
+
+        <label>Typ:</label>
+        <input type="text" name="type" value="{{ type_query }}">
+
+        <label>Gatunek:</label>
+        <input type="text" name="genre" value="{{ genre_query }}">
+
+        <button class="filter-btn" type="submit">Filtruj</button>
+    </form>
+</div>
+
+<h2>Lista gitar</h2>
+
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Model</th>
+            <th>Typ</th>
+            <th>Gatunek</th>
+            <th>Cena [zł]</th>
+            <th></th>
+        </tr>
+
+        {% for guitar in allguitars %}
+        <tr>
+            <td>{{ guitar.id }}</td>
+            <td>{{ guitar.name }}</td>
+            <td>{{ guitar.type }}</td>
+            <td>{{ guitar.genre }}</td>
+            <td>{{ guitar.price }}</td>
+            <td><a class="table-button" href="{% url 'guitar_detail' guitar.id %}">Szczegóły</a></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center; padding: 20px;">Brak gitar w bazie.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ guitar.name }} – GuitarFinder{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'search' %}" class="back-button">⟵ Powrót do listy gitar</a>
+
+<h1>{{ guitar.name }}</h1>
+
+<div class="guitar-card">
+
+    {% if guitar.image %}
+        <img src="{{ guitar.image.url }}" alt="{{ guitar.name }}" style="max-width:300px; border-radius:10px; margin-bottom:20px;">
+    {% else %}
+        <p><em>Brak zdjęcia</em></p>
+    {% endif %}
+    
+    <p><strong>Typ:</strong> {{ guitar.type }}</p>
+    
+    <p><strong>Kształt:</strong> 
+        {% if guitar.shape %} 
+            {{ guitar.shape }}
+        {% else %}
+            ---
+        {% endif %}
+    </p>   
+    <p><strong>Gatunek:</strong> {{ guitar.genre }}</p>
+    <p><strong>Brzmienie:</strong> {{ guitar.sound }}</p>
+    <p><strong>Cena:</strong> {{ guitar.price }}zł</p>
+
+</div>
+
+{% if request.user.is_authenticated %}
+    <h3>Dodaj komentarz:</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" 
+                style="padding:10px 20px; background-color:#a67c52; color:white; border:none; border-radius:10px; cursor:pointer;">
+            Dodaj komentarz
+        </button>
+    </form>
+{% else %}
+    <p><a href="{% url 'login' %}">Zaloguj się</a>, aby dodać komentarz.</p>
+{% endif %}
+
+<h2>Komentarze:</h2>
+
+{% for comment in guitar.comments.all %}
+    <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+        <strong>{{ comment.user.username }}</strong> napisał:
+        <p>{{ comment.text }}</p>
+        <small>{{ comment.created_at }}</small>
+
+        {% if user.is_superuser %}
+            <a href="{% url 'delete_comment' comment.id %}" style="color:red;">Usuń</a>
+        {% endif %}
+    </div>
+{% endfor %}
+
+
+{% endblock %}
